@@ -96,7 +96,7 @@ Item {
               x: 108; y: 35; width: 90; height: 46
               radius: 9
               visible: card.low || card.charging || card.full
-              color: card.ink
+              color: card.charging ? "transparent" : card.ink
               Text {
                 anchors.centerIn: parent
                 width: parent.width - 6
@@ -108,7 +108,7 @@ Item {
                 minimumPixelSize: 12
                 text: card.charging ? "⚡︎\n" + strings.t("charging")
                      : card.full ? strings.t("full") : strings.t("low")
-                color: Commons.Color.background
+                color: card.charging ? Commons.Color.accent : Commons.Color.background
                 font.pixelSize: 17
                 font.bold: true
               }

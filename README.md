@@ -24,7 +24,7 @@ Disable any duplicate battery widget before enabling this plugin.
 
 - Left-click either card to open Solaar. Right-click to refresh both readings.
 - Readings refresh every 30 seconds, or once a minute if a device is unavailable. Wake sleeping devices before refreshing.
-- A text warning appears at 15% or below when discharging. A lightning badge indicates charging, including slow charging. Full appears when reported by the device, independently of the percentage.
+- A text warning appears at 15% or below when discharging. A lightning bolt and label in the theme’s accent color indicate charging, including slow charging. Full appears when reported by the device, independently of the percentage.
 - English and Arabic labels are included.
 
 The Python helper reads local receivers. The plugin sends no telemetry. Local applications can query device names and levels with `omarchy-shell logitechDesktop status`.
