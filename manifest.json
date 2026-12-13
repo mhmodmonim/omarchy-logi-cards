@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "logi-cards.desktop",
   "name": "Logi Cards",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "license": "MIT",
   "author": "Logi Cards contributors",
-  "description": "Desktop battery cards for Logitech keyboards and mice using Solaar.",
+  "description": "Desktop battery cards for Logitech keyboards and mice using Solaar and UPower.",
   "kinds": ["service"],
   "entryPoints": { "service": "BatteryStack.qml" }
 }
