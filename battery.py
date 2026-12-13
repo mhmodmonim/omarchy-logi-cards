@@ -5,6 +5,7 @@ import logging
 
 logging.disable(logging.WARNING)
 from logitech_receiver import base, receiver
+from logitech_receiver.common import BatteryStatus
 
 
 def read_devices():
@@ -31,8 +32,12 @@ def read_devices():
                     if 0 <= level <= 100:
                         readings[kind] = {
                             "level": level,
-                            "charging": "RECHARGING" in str(battery.status)
-                            or "FULL" in str(battery.status),
+                            "charging": battery.status in (
+                                BatteryStatus.RECHARGING,
+                                BatteryStatus.ALMOST_FULL,
+                                BatteryStatus.SLOW_RECHARGE,
+                            ),
+                            "full": battery.status == BatteryStatus.FULL,
                             "name": dev.name,
                         }
                 except Exception:

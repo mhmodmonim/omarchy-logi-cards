@@ -23,7 +23,7 @@ Item {
     }
   }
   Timer {
-    interval: root.batteries && root.batteries.keyboard && root.batteries.mouse ? 300000 : 60000
+    interval: root.batteries && root.batteries.keyboard && root.batteries.mouse ? 30000 : 60000
     running: !root.suspended
     repeat: true
     triggeredOnStart: true
@@ -59,7 +59,9 @@ Item {
             required property string modelData
             readonly property var reading: root.batteries && root.batteries[modelData]
             readonly property int level: reading ? reading.level : -1
-            readonly property bool low: level >= 0 && level <= 15 && !reading.charging
+            readonly property bool charging: !!reading && reading.charging
+            readonly property bool full: !!reading && reading.full
+            readonly property bool low: level >= 0 && level <= 15 && !charging && !full
             readonly property color ink: low ? Commons.Color.urgent : Commons.Color.accent
             width: 212
             height: 110
@@ -90,16 +92,26 @@ Item {
               font.bold: true
               color: Commons.Color.foreground
             }
-            Text {
-              x: 110; y: 36; width: 92; height: 44
-              verticalAlignment: Text.AlignVCenter
-              horizontalAlignment: Text.AlignHCenter
-              wrapMode: Text.WordWrap
-              text: card.low ? strings.t("low") : card.reading && card.reading.charging
-                    ? strings.t(card.level === 100 ? "full" : "charging") : ""
+            Rectangle {
+              x: 108; y: 35; width: 90; height: 46
+              radius: 9
+              visible: card.low || card.charging || card.full
               color: card.ink
-              font.pixelSize: 16
-              font.bold: true
+              Text {
+                anchors.centerIn: parent
+                width: parent.width - 6
+                height: parent.height - 2
+                verticalAlignment: Text.AlignVCenter
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                fontSizeMode: Text.Fit
+                minimumPixelSize: 12
+                text: card.charging ? "⚡︎\n" + strings.t("charging")
+                     : card.full ? strings.t("full") : strings.t("low")
+                color: Commons.Color.background
+                font.pixelSize: 17
+                font.bold: true
+              }
             }
             Rectangle {
               x: 14; y: 86; width: 184; height: 10; radius: 5
