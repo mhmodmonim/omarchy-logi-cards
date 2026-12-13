@@ -1,0 +1,10 @@
+{
+  "checking": "Checking…",
+  "offline": "Unavailable",
+  "charging": "Charging",
+  "low": "Low battery",
+  "full": "Full",
+  "percent": "%1%",
+  "keyboard": "Keyboard",
+  "mouse": "Mouse"
+}

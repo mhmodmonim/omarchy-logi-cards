@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "logi-cards.desktop",
+  "name": "Logi Cards",
+  "version": "1.1.0",
+  "license": "MIT",
+  "author": "Logi Cards contributors",
+  "description": "Desktop battery cards for Logitech keyboards and mice using Solaar.",
+  "kinds": ["service"],
+  "entryPoints": { "service": "BatteryStack.qml" }
+}
