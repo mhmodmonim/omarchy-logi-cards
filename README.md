@@ -35,6 +35,20 @@ omarchy plugin add https://github.com/mhmodmonim/omarchy-logi-cards.git --enable
 
 Disable any duplicate battery widget before enabling this plugin.
 
+## Frosted glass
+
+The cards use translucent theme colors by default. For background blur on Hyprland with Lua configuration, enable compositor blur and add this rule to `~/.config/hypr/looknfeel.lua` once.
+
+```lua
+hl.layer_rule({
+  match = { namespace = "^logitech-desktop$" },
+  blur = true,
+  ignore_alpha = 0.3,
+})
+```
+
+Run `hyprctl reload` and check `hyprctl configerrors`. The rule applies only to Logi Cards. Remove it to turn off the blur. The plugin leaves your Hyprland configuration untouched.
+
 ## Use
 
 - Left-click either card to open Solaar. Right-click to refresh both readings.

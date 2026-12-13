@@ -75,13 +75,40 @@ Item {
           readonly property color ink: low ? Commons.Color.urgent : Commons.Color.accent
           width: 212
           height: 110
-          radius: 16
-          color: Commons.Color.background
-          border.width: pointer.containsMouse || low ? 3 : 1
-          border.color: pointer.containsMouse || low ? ink : Commons.Color.muted
+          readonly property color baseTint: Commons.Color.background
+          readonly property color textTint: Commons.Color.foreground
+          readonly property bool light: baseTint.hslLightness > 0.5
+          function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
+          radius: 24
+          antialiasing: true
+          // The compositor blurs only the painted area of the desktop layer.
+          gradient: Gradient {
+            GradientStop { position: 0; color: card.alpha(card.baseTint, card.light ? 0.93 : 0.76) }
+            GradientStop { position: 0.52; color: card.alpha(card.baseTint, card.light ? 0.87 : 0.84) }
+            GradientStop { position: 1; color: card.alpha(card.baseTint, card.light ? 0.77 : 0.68) }
+          }
+          Rectangle {
+            anchors.fill: parent
+            radius: card.radius
+            gradient: Gradient {
+              GradientStop { position: 0; color: "#30ffffff" }
+              GradientStop { position: 0.35; color: "#05ffffff" }
+              GradientStop { position: 0.68; color: "#00ffffff" }
+              GradientStop { position: 1; color: card.alpha(card.ink, 0.10) }
+            }
+            border.width: pointer.containsMouse || card.low ? 2 : 1
+            border.color: pointer.containsMouse || card.low ? card.ink : "#66ffffff"
+          }
+          Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            radius: card.radius - 1
+            color: "transparent"
+            border.color: card.alpha(card.textTint, 0.12)
+          }
           Text {
-            x: 14; y: 10
-            width: parent.width - 28
+            x: 17; y: 10
+            width: parent.width - 34
             textFormat: Text.PlainText
             elide: Text.ElideRight
             fontSizeMode: Text.HorizontalFit
@@ -95,21 +122,21 @@ Item {
             color: Commons.Color.foreground
           }
           Text {
-            x: 14; y: card.reading.coarse ? 48 : 38
-            width: card.showBadge ? 92 : 184
+            x: 16; y: card.reading.coarse ? 48 : 36
+            width: card.showBadge ? 85 : 178
             height: 40
             verticalAlignment: Text.AlignVCenter
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 14
             text: card.reading.coarse ? strings.t(card.low && card.reading.coarse === "lowLevel" ? "low" : card.reading.coarse)
                                      : strings.t("percent").arg(Commons.I18n.formatNumber(card.level, 0))
-            font.pixelSize: card.reading.coarse ? 24 : 32
+            font.pixelSize: card.reading.coarse ? 24 : (card.level === 100 && card.showBadge ? 29 : 32)
             color: card.low && card.reading.coarse ? card.ink : Commons.Color.foreground
             font.bold: true
           }
           Rectangle {
-            x: 108; y: 35; width: 90; height: 46
-            radius: 9
+            x: 106; y: 34; width: 90; height: 46
+            radius: 19
             visible: card.showBadge
             color: card.charging ? "transparent" : card.ink
             Text {
@@ -123,20 +150,25 @@ Item {
               minimumPixelSize: 12
               text: card.charging ? "⚡︎\n" + strings.t("charging")
                    : card.full ? strings.t("full") : strings.t("low")
-              color: card.charging ? Commons.Color.accent : Commons.Color.background
+              color: card.charging ? (card.light ? Qt.darker(card.ink, 1.28) : card.ink) : Commons.Color.background
               font.pixelSize: 17
               font.bold: true
             }
           }
           Rectangle {
             visible: !card.reading.coarse
-            x: 14; y: 86; width: 184; height: 10; radius: 5
-            color: Commons.Color.background
-            border.color: Commons.Color.muted
+            x: 17; y: 85; width: 178; height: 11; radius: 5.5
+            color: card.alpha(card.textTint, 0.16)
+            border.color: card.alpha(card.textTint, 0.32)
             Rectangle {
               width: parent.width * Math.min(100, Math.max(0, card.level)) / 100
               height: parent.height; radius: 6
-              color: card.ink
+              gradient: Gradient {
+                GradientStop { position: 0; color: Qt.lighter(card.ink, 1.24) }
+                GradientStop { position: 0.48; color: card.ink }
+                GradientStop { position: 1; color: Qt.darker(card.ink, 1.09) }
+              }
+              border.color: "#55ffffff"
             }
           }
           MouseArea {
