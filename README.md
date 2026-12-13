@@ -2,6 +2,14 @@
 
 Two compact desktop cards show battery percentages for a Logitech keyboard and mouse. They sit behind windows at the upper right of each display, follow the active Omarchy theme, and take no space in the bar.
 
+## Screenshots
+
+![Logi Cards showing a charging keyboard in Starship Custom, a low mouse battery in Catppuccin Latte, and a fully charged keyboard in Tokyo Night](preview.png)
+
+These screenshots use sample readings. Open each theme at full size below.
+
+[Starship Custom](docs/screenshots/starship-custom.png) · [Catppuccin Latte](docs/screenshots/catppuccin-latte.png) · [Tokyo Night](docs/screenshots/tokyo-night.png)
+
 ## Requirements
 
 - Omarchy with Quickshell service plugin support
