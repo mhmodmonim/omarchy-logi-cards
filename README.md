@@ -2,8 +2,6 @@
 
 # Logi Cards
 
-By [Mahmoud Abdelmoneim](https://github.com/mhmodmonim)
-
 Logi Cards shows a compact desktop card for each detected Logitech keyboard and mouse with a battery reading. The cards sit behind windows at the upper right of each display, follow the active Omarchy theme, and take no space in the bar.
 
 ## Screenshots
